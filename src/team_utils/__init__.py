@@ -3,4 +3,6 @@
 새 모듈을 추가하면 아래 import 목록과 ``__all__``에 함수를 등록한다.
 """
 
-__all__: list[str] = []
+from .string_utils import slugify, truncate
+
+__all__: list[str] = ["slugify", "truncate"]
