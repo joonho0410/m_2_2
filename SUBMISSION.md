@@ -14,12 +14,12 @@
 
 ### 전준호 (@joonho0410)
 
-- Issue: TBD
-- PR (생성·병합): TBD
+- Issue: [#1](https://github.com/joonho0410/m_2_2/issues/1), [#2](https://github.com/joonho0410/m_2_2/issues/2), [#3](https://github.com/joonho0410/m_2_2/issues/3)
+- PR (생성·병합): [#4](https://github.com/joonho0410/m_2_2/pull/4) CONTRIBUTING 브랜치/커밋 규칙, [#5](https://github.com/joonho0410/m_2_2/pull/5) string_utils, [#6](https://github.com/joonho0410/m_2_2/pull/6) 트러블슈팅 amend·stash
 - 리뷰 작성 (타인 PR): TBD
 - 리뷰 반영: TBD
-- 트러블슈팅 기록 참여: TBD
-- 결과물 기여 커밋: TBD
+- 트러블슈팅 기록 참여: amend, stash — [docs/troubleshooting-log.md](docs/troubleshooting-log.md)
+- 결과물 기여 커밋: `src/team_utils/string_utils.py` (PR [#5](https://github.com/joonho0410/m_2_2/pull/5))
 
 ### (팀원 B)
 
