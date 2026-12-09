@@ -44,6 +44,8 @@ PYTHONPATH=src python3 -m unittest discover -s tests -v
 
 | 함수 | 모듈 | 작성자 | 예시 |
 | --- | --- | --- | --- |
+| `slugify(text)` | `string_utils` | 전준호 | `slugify("Hello, Git World!")` → `'hello-git-world'` |
+| `truncate(text, max_length, suffix="...")` | `string_utils` | 전준호 | `truncate("Git collaboration", 10)` → `'Git col...'` |
 
 ## 문서
 
