@@ -3,4 +3,6 @@
 새 모듈을 추가하면 아래 import 목록과 ``__all__``에 함수를 등록한다.
 """
 
-__all__: list[str] = []
+from .list_utils import unique_in_order
+
+__all__: list[str] = ["unique_in_order"]
