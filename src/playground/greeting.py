@@ -5,6 +5,6 @@ def greet(name: str) -> str:
     """인사 문구를 반환한다.
 
     >>> greet("git")
-    'Hello, git!'
+    '안녕하세요, git!'
     """
-    return f"Hello, {name}!"
+    return f"안녕하세요, {name}!"
