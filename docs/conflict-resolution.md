@@ -102,3 +102,67 @@ git push
 ### 배운 점 (Learnings)
 - `__init__.py`의 `__all__`이나 README 표처럼 **모든 팀원이 같은 줄에 한 줄씩 추가하는 파일**은 충돌이 날 수밖에 없다. 리뷰가 길어질수록 `main`과의 거리도 벌어지므로, 다른 PR이 병합되면 바로 `git merge origin/main`으로 따라가는 편이 낫다.
 - `__all__`처럼 값을 대입하는 줄은 "둘 다 남기기"를 기계적으로 하면 안 된다. 위아래로 붙이면 문법상 오류가 없어도 앞의 대입이 사라지므로, 의미 단위로 합친 뒤 테스트로 확인해야 한다.
+
+## 충돌 기록 #2 — 트러블슈팅 상태 표의 같은 행을 서로 다른 값으로 수정
+
+### 참여자
+- 작성자(해결자): 전준호 (@joonho0410)
+- 상대: @juhyulee
+
+### 상황 (What happened)
+- `feature/joonho0410-troubleshooting-amend-stash`(PR [#6](https://github.com/joonho0410/m_2_2/pull/6))가 리뷰를 기다리는 동안 @juhyulee의 reset 기록 PR [#12](https://github.com/joonho0410/m_2_2/pull/12)가 먼저 `main`에 병합됐다.
+- PR 브랜치에서 `git merge origin/main`을 실행하자 `docs/troubleshooting-log.md`의 두 곳에서 충돌이 났다.
+- 충돌 유형: content (같은 hunk 수정)
+  - 상태 표: 연달아 있는 amend · reset 두 행을 양쪽이 동시에 고쳤다. 내 쪽은 amend만 `완료`로, 상대 쪽은 reset만 `완료`로 바꿨고, 나머지 행은 각자 원래 값(`TBD` / `대기`)을 그대로 들고 있었다.
+  - 기록 본문: 템플릿 주석 바로 아래, 같은 위치에 양쪽이 각자 시나리오 섹션을 추가했다(내 쪽 amend · stash, 상대 쪽 reset).
+
+### 충돌 내용 (Conflict markers)
+```txt
+| 시나리오 | 명령 | 담당 | 상태 |
+| --- | --- | --- | --- |
+<<<<<<< HEAD
+| amend | `git commit --amend` | 전준호 | 완료 |
+| reset | `git reset --soft HEAD~1` | TBD | 대기 |
+=======
+| amend | `git commit --amend` | TBD | 대기 |
+| reset | `git reset --soft HEAD~1` | @juhyulee | 완료 |
+>>>>>>> origin/main
+| revert | `git revert <commit>` | TBD | 대기 |
+| stash | `git stash` / `git stash pop` | 전준호 | 완료 |
+```
+
+```txt
+<<<<<<< HEAD
+## 시나리오: amend — 컨벤션을 어긴 최근 커밋 메시지 수정
+... (amend 기록)
+## 시나리오: stash — 작업 중 다른 브랜치로 급히 전환
+... (stash 기록)
+=======
+## reset --soft로 구현과 사용 문서 분리
+... (reset 기록)
+>>>>>>> origin/main
+```
+
+### 해결 과정 (How)
+- 전략
+  - 상태 표: **행 단위로 골라 섞기**. 어느 한쪽 블록을 통째로 고르면 다른 사람의 `완료` 표시가 `TBD / 대기`로 되돌아간다. 그래서 행마다 실제로 작업한 사람 쪽 값을 골랐다. amend는 HEAD에서, reset은 `origin/main`에서 가져왔다.
+  - 기록 본문: **keep both + 재배치**. 세 기록을 모두 남기되, 표 순서(amend → reset → revert → stash)에 맞춰 내 블록을 amend와 stash로 나누고 그 사이에 reset 기록을 넣었다. 다른 사람의 기록 내용은 수정하지 않았다.
+- 실제로 수행한 명령
+```bash
+git switch feature/joonho0410-troubleshooting-amend-stash
+git fetch origin
+git merge origin/main          # CONFLICT: docs/troubleshooting-log.md (SUBMISSION.md는 자동 병합)
+# 상태 표 행 선택, 본문 세 섹션 순서 정리
+git add docs/troubleshooting-log.md
+git commit                     # 기본 머지 메시지
+git push
+```
+
+### 결과 (Outcome)
+- 해결 커밋: [`f9c9ae9`](https://github.com/joonho0410/m_2_2/commit/f9c9ae9cea4589a4326347bd0d7b2369530bca03) (PR [#6](https://github.com/joonho0410/m_2_2/pull/6))
+- 상태 표: amend · reset · stash `완료`, revert `대기`. 본문에 세 기록이 모두 있다.
+- 같은 머지에서 `SUBMISSION.md`도 양쪽이 수정했지만, 서로 다른 팀원 섹션이라 Git이 자동 병합했다.
+
+### 배운 점 (Learnings)
+- 이 충돌에서 가장 위험한 실수는 "내 쪽(HEAD) 선택"이다. 텍스트로는 충돌이 깔끔하게 사라지지만, 상대가 `완료`로 바꾼 reset 행이 조용히 `대기`로 되돌아간다. 표처럼 행마다 주인이 다른 블록은 통째로 고르지 말고 행 단위로 비교해야 한다.
+- 상태 표처럼 여러 사람이 같은 영역을 갱신하는 파일은 자기 행만 고치는 습관이 중요하다. 다른 사람 행의 예전 값을 들고 있는 것만으로 충돌 범위가 커진다.
