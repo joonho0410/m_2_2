@@ -2,7 +2,6 @@
 
 ## Team
 
-- 팀명: TBD
 - 저장소: https://github.com/joonho0410/m_2_2
 - 저장소 구성: 옵션 B (개인 저장소 + Collaborator 초대)
 - 브랜치 보호: `main` 직접 push 금지 · PR 병합만 허용 · 최소 1명 승인 (관리자 포함 적용)
