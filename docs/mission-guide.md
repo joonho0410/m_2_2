@@ -32,18 +32,7 @@
 
 ### 분담 현황
 
-| 항목 | 담당 |
-| --- | --- |
-| CONTRIBUTING: 브랜치 전략 · 네이밍 · 커밋 컨벤션 | 전준호 |
-| CONTRIBUTING: PR 규칙 | TBD |
-| CONTRIBUTING: 코드 리뷰 규칙 | TBD |
-| CONTRIBUTING: 충돌 대응 흐름 | TBD |
-| 트러블슈팅: amend · stash | 전준호 |
-| 트러블슈팅: reset --soft | TBD |
-| 트러블슈팅: revert | TBD |
-| 충돌 실습 Lab 1 (같은 hunk) | TBD × 2명 |
-| 충돌 실습 Lab 2 (삭제 vs 수정) | TBD × 2명 |
-| 마무리: git-history.md · SUBMISSION 정리 | TBD |
+역할 분담표와 팀 전체 진행 현황은 루트의 [TODO_TEAM.md](../TODO_TEAM.md)에서 관리한다.
 
 ## 2. 작업 한 사이클 (GitHub Flow)
 

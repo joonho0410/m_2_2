@@ -1,7 +1,7 @@
 # Conflict Resolution Log
 
 > 팀 전체 최소 2회, 그중 1회 이상은 **비자명 충돌**(같은 hunk 수정 / 이동·삭제 vs 내용 수정)이어야 한다.
-> 실습 방법은 [mission-guide.md](mission-guide.md#충돌-실습)를 참고한다. 아래 템플릿을 복사해서 기록을 추가한다.
+> 실습 방법은 [mission-guide.md](mission-guide.md#3-충돌-실습)를 참고한다. 아래 템플릿을 복사해서 기록을 추가한다.
 
 <!--
 ## 충돌 기록 #N — <한 줄 요약>
