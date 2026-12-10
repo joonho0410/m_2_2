@@ -53,11 +53,11 @@
 | 작업 | 담당 | 비고 |
 | --- | --- | --- |
 | CONTRIBUTING: 브랜치 전략 · 이름 규칙 · 커밋 규칙 | 전준호 | PR #4 |
-| CONTRIBUTING: **PR 규칙** | | 본문 필수 항목, 병합 조건 |
+| CONTRIBUTING: **PR 규칙** | @juhyulee | 본문 필수 항목, 병합 조건 |
 | CONTRIBUTING: **코드 리뷰 규칙** | | 리뷰 최소 품질 기준 포함 |
 | CONTRIBUTING: **충돌 대응 흐름** | | 누가 / 어떻게 / 어디에 기록 |
 | 트러블슈팅: amend · stash | 전준호 | PR #6 |
-| 트러블슈팅: **reset --soft** | | [절차](docs/mission-guide.md#reset---soft-로컬-커밋-취소--변경-유지) |
+| 트러블슈팅: **reset --soft** | @juhyulee | [절차](docs/mission-guide.md#reset---soft-로컬-커밋-취소--변경-유지) |
 | 트러블슈팅: **revert** | | [절차](docs/mission-guide.md#revert-원격에-push된-커밋-취소), revert도 PR로 |
 | 충돌 실습 **Lab 1** (같은 줄 수정) | ___ & ___ | [절차](docs/mission-guide.md#lab-1--같은-hunk-충돌-비자명) |
 | 충돌 실습 **Lab 2** (삭제 vs 수정) | ___ & ___ | [절차](docs/mission-guide.md#lab-2--삭제이동-vs-내용-수정-비자명) |
@@ -115,7 +115,7 @@
 | 팀원 | Issue 연동 PR 병합 (2) | 리뷰 작성 (2) | 리뷰 반영 (1) | 유틸 함수 (1) | 트러블슈팅 참여 (1) | SUBMISSION 정리 |
 | --- | --- | --- | --- | --- | --- | --- |
 | 전준호 (@joonho0410) | ⏳ 0/2 (PR #4 #5 #6 #8 리뷰 대기) | ⬜ 0/2 | ⬜ 0/1 | ⏳ `string_utils` (#5) | ⏳ amend · stash (#6) | ⏳ |
-| (팀원 B) | ⬜ 0/2 | ⬜ 0/2 | ⬜ 0/1 | ⬜ | ⬜ | ⬜ |
+| @juhyulee | ⏳ 0/2 ([#11](https://github.com/joonho0410/m_2_2/pull/11), [#12](https://github.com/joonho0410/m_2_2/pull/12) 리뷰 대기) | 2/2 ([#4 리뷰](https://github.com/joonho0410/m_2_2/pull/4#pullrequestreview-6275425319), [#5 리뷰](https://github.com/joonho0410/m_2_2/pull/5#pullrequestreview-6275425561)) | ✅ 1/1 ([반영 답글](https://github.com/joonho0410/m_2_2/pull/11#discussion_r4869563588)) | ⏳ `unique_in_order` (#11) | ⏳ soft reset (#12) | ⏳ #12 |
 | (팀원 C) | ⬜ 0/2 | ⬜ 0/2 | ⬜ 0/1 | ⬜ | ⬜ | ⬜ |
 
 ## 팀 전체 완료 현황

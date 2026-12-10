@@ -10,7 +10,7 @@ GitHub Flow, Issue 연동 PR, 코드 리뷰, 충돌 해결을 직접 겪어 보�
 | 이름 | GitHub | 담당 모듈 |
 | --- | --- | --- |
 | 전준호 | [@joonho0410](https://github.com/joonho0410) | `string_utils` |
-| (팀원 B) | @TBD | TBD |
+| juhyulee | [@juhyulee](https://github.com/juhyulee) | `list_utils` |
 | (팀원 C) | @TBD | TBD |
 
 > 팀원 소개는 `team/` 폴더를 참고하세요.
@@ -47,6 +47,7 @@ PYTHONPATH=src python3 -m unittest discover -s tests -v
 
 | 함수 | 모듈 | 작성자 | 예시 |
 | --- | --- | --- | --- |
+| `unique_in_order` | `list_utils` | @juhyulee | `unique_in_order([3, 2, 3]) == [3, 2]` |
 
 ## 문서
 

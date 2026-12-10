@@ -5,5 +5,5 @@
 | 이름 | GitHub | 역할 |
 | --- | --- | --- |
 | 전준호 | [@joonho0410](https://github.com/joonho0410) | 저장소 세팅, CONTRIBUTING(브랜치/커밋), `string_utils` |
-| (팀원 B) | @TBD | TBD |
+| juhyulee | [@juhyulee](https://github.com/juhyulee) | 목록 유틸 함수 및 테스트 |
 | (팀원 C) | @TBD | TBD |
