@@ -29,7 +29,7 @@
   - [#5 `truncate` 짧은 문자열 경계 사례](https://github.com/joonho0410/m_2_2/pull/5#discussion_r4868897589) — [커밋 86fb89e](https://github.com/joonho0410/m_2_2/commit/86fb89eac7f733ecbe7308db9c67829f2ad339c2)
   - [#4 리뷰 중 브랜치에 main 반영 방법](https://github.com/joonho0410/m_2_2/pull/4#discussion_r4868900846) — [커밋 88cb516](https://github.com/joonho0410/m_2_2/commit/88cb5160bb4bc0251deefd39baeea1d5b4990950)
 - CONTRIBUTING 작성: [브랜치 전략](docs/CONTRIBUTING.md#브랜치-전략-github-flow) · [브랜치 네이밍](docs/CONTRIBUTING.md#브랜치-네이밍-규칙) · [커밋 메시지 컨벤션](docs/CONTRIBUTING.md#커밋-메시지-컨벤션)
-- 트러블슈팅 기록 참여: [amend](docs/troubleshooting-log.md#시나리오-amend--컨벤션을-어긴-최근-커밋-메시지-수정) · [stash](docs/troubleshooting-log.md#시나리오-stash--작업-중-다른-브랜치로-급히-전환)
+- 트러블슈팅 기록 참여: [amend](docs/troubleshooting-log.md#시나리오-amend--컨벤션을-어긴-최근-커밋-메시지-수정) · [stash](docs/troubleshooting-log.md#시나리오-stash--작업-중-다른-브랜치로-급히-전환) · [revert](docs/troubleshooting-log.md#시나리오-revert--main에-병합된-pr을-히스토리-변경-없이-되돌리기) (실습 대상 [#22](https://github.com/joonho0410/m_2_2/pull/22) → revert PR)
 - 충돌 해결 · 기록: [충돌 기록 #1 · #2 · #3](docs/conflict-resolution.md) — #5 ↔ #11, #6 ↔ #12, #5 ↔ #6 (커밋 링크는 아래 Evidence)
 - 결과물 기여 커밋: `src/team_utils/string_utils.py` — PR [#5](https://github.com/joonho0410/m_2_2/pull/5)
 

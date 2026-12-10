@@ -63,7 +63,7 @@
 | CONTRIBUTING: **충돌 대응 흐름** | | 누가 / 어떻게 / 어디에 기록 |
 | 트러블슈팅: amend · stash | 전준호 | PR #6 |
 | 트러블슈팅: **reset --soft** | @juhyulee | [절차](docs/mission-guide.md#reset---soft-로컬-커밋-취소--변경-유지) |
-| 트러블슈팅: **revert** | | [절차](docs/mission-guide.md#revert-원격에-push된-커밋-취소), revert도 PR로 |
+| 트러블슈팅: **revert** | 전준호 | #22 → revert PR, [절차](docs/mission-guide.md#revert-원격에-push된-커밋-취소), revert도 PR로 |
 | 충돌 실습 **Lab 1** (같은 줄 수정) | 선택 (요건은 [충돌 기록 #1~#3](docs/conflict-resolution.md)으로 충족) | [절차](docs/mission-guide.md#lab-1--같은-hunk-충돌-비자명) |
 | 충돌 실습 **Lab 2** (삭제 vs 수정) | 선택 | [절차](docs/mission-guide.md#lab-2--삭제이동-vs-내용-수정-비자명) |
 | 마무리: `docs/git-history.md`, `SUBMISSION.md` 정리 | | 모든 PR 병합 후 |
@@ -128,9 +128,9 @@
 | 요구사항 | 상태 |
 | --- | --- |
 | 브랜치 보호 (`main`) | 완료 ([텍스트 증빙](docs/evidence/branch-protection.md), 스크린샷 대기) |
-| CONTRIBUTING 전체 섹션 | 4/6 병합 (브랜치 전략 · 네이밍 · 커밋 #4, PR 규칙 #12) · 남음: 코드 리뷰 규칙, 충돌 대응 흐름 |
+| CONTRIBUTING 전체 섹션 | 5/6 병합 (브랜치 전략 · 네이밍 · 커밋 #4, PR 규칙 #12, 충돌 대응 흐름 #20) · 남음: 코드 리뷰 규칙 (#25) |
 | 충돌 해결 기록 2회 이상 (비자명 1회 이상) | ✅ 3/2 ([기록 #1~#3](docs/conflict-resolution.md), 모두 같은 hunk/위치 충돌) |
-| 트러블슈팅 4종 | 3/4 병합 (amend · stash #6, reset #12) · 남음: revert |
+| 트러블슈팅 4종 | ✅ 4/4 (amend · stash #6, reset #12, revert #22 되돌리기) |
 | 팀원별 PR 2개 · 리뷰 2개 · 리뷰 반영 1회 | 2/3명 완료 (팀원 C 남음, [팀원별 진행 현황](#팀원별-진행-현황) 참고) |
 | 결과물(유틸 함수) 팀원별 1건 이상 | 2/3명 병합 (`string_utils` #5, `list_utils` #11) |
 | `docs/git-history.md` | 중간 스냅샷 기록 (#18) · 모든 PR 병합 후 최종 갱신 |
