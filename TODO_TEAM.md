@@ -59,8 +59,8 @@
 | --- | --- | --- |
 | CONTRIBUTING: 브랜치 전략 · 이름 규칙 · 커밋 규칙 | 전준호 | PR #4 |
 | CONTRIBUTING: **PR 규칙** | @juhyulee | 본문 필수 항목, 병합 조건 |
-| CONTRIBUTING: **코드 리뷰 규칙** | | 리뷰 최소 품질 기준 포함 |
-| CONTRIBUTING: **충돌 대응 흐름** | | 누가 / 어떻게 / 어디에 기록 |
+| CONTRIBUTING: **코드 리뷰 규칙** | @juhyulee | 리뷰 최소 품질 기준 포함 |
+| CONTRIBUTING: **충돌 대응 흐름** | 전준호 | 누가 / 어떻게 / 어디에 기록 |
 | 트러블슈팅: amend · stash | 전준호 | PR #6 |
 | 트러블슈팅: **reset --soft** | @juhyulee | [절차](docs/mission-guide.md#reset---soft-로컬-커밋-취소--변경-유지) |
 | 트러블슈팅: **revert** | 전준호 | #22 → revert PR, [절차](docs/mission-guide.md#revert-원격에-push된-커밋-취소), revert도 PR로 |
@@ -128,7 +128,7 @@
 | 요구사항 | 상태 |
 | --- | --- |
 | 브랜치 보호 (`main`) | 완료 ([텍스트 증빙](docs/evidence/branch-protection.md), 스크린샷 대기) |
-| CONTRIBUTING 전체 섹션 | 5/6 병합 (브랜치 전략 · 네이밍 · 커밋 #4, PR 규칙 #12, 충돌 대응 흐름 #20) · 남음: 코드 리뷰 규칙 (#25) |
+| CONTRIBUTING 전체 섹션 | ✅ 6/6 (브랜치 전략 · 네이밍 · 커밋 #4, PR 규칙 #12, 충돌 대응 흐름 #20, 코드 리뷰 규칙 #25) |
 | 충돌 해결 기록 2회 이상 (비자명 1회 이상) | ✅ 3/2 ([기록 #1~#3](docs/conflict-resolution.md), 모두 같은 hunk/위치 충돌) |
 | 트러블슈팅 4종 | ✅ 4/4 (amend · stash #6, reset #12, revert #22 되돌리기) |
 | 팀원별 PR 2개 · 리뷰 2개 · 리뷰 반영 1회 | 2/3명 완료 (팀원 C 남음, [팀원별 진행 현황](#팀원별-진행-현황) 참고) |
