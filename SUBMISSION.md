@@ -49,4 +49,4 @@
 
 - `git log --oneline --graph --all`: [docs/git-history.md](docs/git-history.md)
 - 충돌 해결 PR/커밋: TBD
-- Branch Protection 설정 화면: TBD (Settings → Branches 스크린샷)
+- Branch Protection 설정: [텍스트 증빙 (API 응답 · 예외 기록)](docs/evidence/branch-protection.md) · 설정 화면 스크린샷 TBD
