@@ -14,3 +14,7 @@ class UniqueInOrderTests(unittest.TestCase):
 
     def test_empty_input(self):
         self.assertEqual(unique_in_order([]), [])
+
+    def test_unhashable_item_raises_type_error(self):
+        with self.assertRaises(TypeError):
+            unique_in_order([[1], [1]])
