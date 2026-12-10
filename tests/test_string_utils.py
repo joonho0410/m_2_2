@@ -26,6 +26,10 @@ class TruncateTest(unittest.TestCase):
     def test_custom_suffix(self):
         self.assertEqual(truncate("abcdefgh", 5, suffix="~"), "abcd~")
 
+    def test_short_text_fits_even_if_max_length_smaller_than_suffix(self):
+        self.assertEqual(truncate("a", 2), "a")
+        self.assertEqual(truncate("", 0), "")
+
     def test_max_length_smaller_than_suffix(self):
         with self.assertRaises(ValueError):
             truncate("abcdef", 2)
