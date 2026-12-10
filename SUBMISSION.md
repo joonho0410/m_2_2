@@ -23,6 +23,7 @@
 
 ### @juhyulee
 
+- 승인 후 `main` 병합 완료 (2/2) — [#11 병합 커밋](https://github.com/joonho0410/m_2_2/commit/6680da24e6723bbe1378a4f13cd50831c5b0f4c7) · [#12 병합 커밋](https://github.com/joonho0410/m_2_2/commit/0c1f89fdb9ad90e098e17cd89e3776828b46624b)
 - 목록 유틸 — [Issue #9](https://github.com/joonho0410/m_2_2/issues/9) · [PR #11](https://github.com/joonho0410/m_2_2/pull/11)
 - PR 규칙 및 soft reset — [Issue #10](https://github.com/joonho0410/m_2_2/issues/10) · [PR #12](https://github.com/joonho0410/m_2_2/pull/12)
 - 타인 PR 리뷰 — [공유 브랜치에 main 반영하기](https://github.com/joonho0410/m_2_2/pull/4#pullrequestreview-6275425319) · [truncate의 짧은 문자열 경계 사례](https://github.com/joonho0410/m_2_2/pull/5#pullrequestreview-6275425561)
@@ -50,4 +51,4 @@
 
 - `git log --oneline --graph --all`: [docs/git-history.md](docs/git-history.md)
 - 충돌 해결 PR/커밋: TBD
-- Branch Protection 설정 화면: TBD (Settings → Branches 스크린샷)
+- Branch Protection 설정: [텍스트 증빙 (API 응답 · 예외 기록)](docs/evidence/branch-protection.md) · 설정 화면 스크린샷 TBD

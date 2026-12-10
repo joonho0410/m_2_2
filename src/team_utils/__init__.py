@@ -4,5 +4,6 @@
 """
 
 from .list_utils import unique_in_order
+from .string_utils import slugify, truncate
 
-__all__: list[str] = ["unique_in_order"]
+__all__: list[str] = ["slugify", "truncate", "unique_in_order"]
