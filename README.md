@@ -1,6 +1,8 @@
 # m_2_2 · Git 협업 미션 — 팀 유틸 함수 모음
 
 GitHub Flow, Issue 연동 PR, 코드 리뷰, 충돌 해결을 직접 겪어 보는 팀 협업 연습 저장소입니다.
+> **처음 합류한 팀원은 [TODO_TEAM.md](TODO_TEAM.md)부터 읽어 주세요.** 할 일, 역할 분담, 진행 현황을 정리해 두었습니다.
+
 결과물은 **(A) 팀원별 유틸 함수 모음 (Python 3.10+)** 입니다. 복잡한 기능보다 협업 과정(브랜치 · PR · 리뷰 · 이슈 · 충돌 · 기록)이 핵심입니다.
 
 ## 팀원
@@ -8,7 +10,7 @@ GitHub Flow, Issue 연동 PR, 코드 리뷰, 충돌 해결을 직접 겪어 보�
 | 이름 | GitHub | 담당 모듈 |
 | --- | --- | --- |
 | 전준호 | [@joonho0410](https://github.com/joonho0410) | `string_utils` |
-| (팀원 B) | @TBD | TBD |
+| juhyulee | [@juhyulee](https://github.com/juhyulee) | `list_utils` |
 | (팀원 C) | @TBD | TBD |
 
 > 팀원 소개는 `team/` 폴더를 참고하세요.
@@ -19,6 +21,7 @@ GitHub Flow, Issue 연동 PR, 코드 리뷰, 충돌 해결을 직접 겪어 보�
 .
 ├── README.md
 ├── SUBMISSION.md              # 제출물 인덱스 (팀원별 Issue/PR/문서 링크)
+├── TODO_TEAM.md               # 팀원 할 일 · 역할 분담 · 진행 현황
 ├── .github/                   # PR · Issue 템플릿
 ├── docs/
 │   ├── CONTRIBUTING.md        # 협업 규칙 (브랜치/커밋/PR/리뷰/충돌)
@@ -44,6 +47,7 @@ PYTHONPATH=src python3 -m unittest discover -s tests -v
 
 | 함수 | 모듈 | 작성자 | 예시 |
 | --- | --- | --- | --- |
+| `unique_in_order` | `list_utils` | @juhyulee | `unique_in_order([3, 2, 3]) == [3, 2]` |
 | `slugify(text)` | `string_utils` | 전준호 | `slugify("Hello, Git World!")` → `'hello-git-world'` |
 | `truncate(text, max_length, suffix="...")` | `string_utils` | 전준호 | `truncate("Git collaboration", 10)` → `'Git col...'` |
 
