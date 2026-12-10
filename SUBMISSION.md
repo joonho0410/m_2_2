@@ -26,7 +26,7 @@
 - 목록 유틸 — [Issue #9](https://github.com/joonho0410/m_2_2/issues/9) · [PR #11](https://github.com/joonho0410/m_2_2/pull/11)
 - PR 규칙 및 soft reset — [Issue #10](https://github.com/joonho0410/m_2_2/issues/10) · [PR #12](https://github.com/joonho0410/m_2_2/pull/12)
 - 타인 PR 리뷰 — [공유 브랜치에 main 반영하기](https://github.com/joonho0410/m_2_2/pull/4#pullrequestreview-6275425319) · [truncate의 짧은 문자열 경계 사례](https://github.com/joonho0410/m_2_2/pull/5#pullrequestreview-6275425561)
-- 본인 PR 리뷰 반영 — 팀원 리뷰 대기
+- 본인 PR 리뷰 반영 — [#11 입력 제약 문서화 및 테스트](https://github.com/joonho0410/m_2_2/pull/11#discussion_r4869563588), [#12 검증 절차 명시](https://github.com/joonho0410/m_2_2/pull/12#discussion_r4869563905), [#12 reset 상태 통일](https://github.com/joonho0410/m_2_2/pull/12#discussion_r4869564211). 각 답글에서 반영 커밋을 확인할 수 있다.
 - 트러블슈팅 참여 — [soft reset 실행 및 기록](docs/troubleshooting-log.md#reset---soft로-구현과-사용-문서-분리)
 - 협업 가이드 담당 — [PR 규칙](docs/CONTRIBUTING.md#pr-규칙)
 - 결과물 기여 — [`unique_in_order` 구현 및 단위 테스트](https://github.com/joonho0410/m_2_2/commit/650cde8b862bae526bbdefc40a7fdfa893ab4181)
