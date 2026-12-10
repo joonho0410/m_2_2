@@ -14,6 +14,16 @@
 - 흐름: Issue 생성 → `main`에서 `feature/*` 생성 → 커밋 → push → PR(`Closes #N`) → 리뷰/반영 → 승인 → **Merge commit**으로 병합
 - 병합 방식은 "Create a merge commit"만 허용한다 (squash/rebase 비활성화). 브랜치 단위 작업 흔적이 그래프에 남게 하기 위함이다.
 - 공유 브랜치(`main`, 남이 리뷰 중인 PR 브랜치)에서는 rebase · force push · reset으로 히스토리를 바꾸지 않는다.
+  - 리뷰 중인 PR 브랜치에 최신 `main`을 반영해야 하면(충돌, 뒤처짐) rebase 대신 **본인 feature 브랜치에서 merge**한다. 기존 커밋과 리뷰 코멘트가 그대로 남는다.
+
+    ```bash
+    git switch feature/<github-id>-<topic>
+    git fetch origin
+    git merge origin/main   # 충돌이 나면 해결 후 git add → git commit
+    git push                # 일반 push (force push 금지)
+    ```
+
+    충돌 해결 절차와 기록 방법은 [mission-guide 3. 충돌 실습](mission-guide.md#3-충돌-실습)을 따른다.
 
 **우리 팀이 GitHub Flow를 선택한 이유**
 1. 배포 주기나 릴리스 버전이 없는 작은 팀 과제라 `develop`/`release` 브랜치를 두는 Git Flow는 과하다.
