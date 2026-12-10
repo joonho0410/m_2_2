@@ -115,7 +115,7 @@
 | 팀원 | Issue 연동 PR 병합 (2) | 리뷰 작성 (2) | 리뷰 반영 (1) | 유틸 함수 (1) | 트러블슈팅 참여 (1) | SUBMISSION 정리 |
 | --- | --- | --- | --- | --- | --- | --- |
 | 전준호 (@joonho0410) | ⏳ 0/2 (PR #4 #5 #6 #8 리뷰 대기) | ⬜ 0/2 | ⬜ 0/1 | ⏳ `string_utils` (#5) | ⏳ amend · stash (#6) | ⏳ |
-| @juhyulee | ⏳ 0/2 ([#11](https://github.com/joonho0410/m_2_2/pull/11), [#12](https://github.com/joonho0410/m_2_2/pull/12) 리뷰 대기) | 2/2 ([#4 리뷰](https://github.com/joonho0410/m_2_2/pull/4#pullrequestreview-6275425319), [#5 리뷰](https://github.com/joonho0410/m_2_2/pull/5#pullrequestreview-6275425561)) | ✅ 1/1 ([반영 답글](https://github.com/joonho0410/m_2_2/pull/11#discussion_r4869563588)) | ⏳ `unique_in_order` (#11) | ⏳ soft reset (#12) | ⏳ #12 |
+| @juhyulee | ✅ 2/2 ([#11](https://github.com/joonho0410/m_2_2/pull/11), [#12](https://github.com/joonho0410/m_2_2/pull/12)) | ✅ 2/2 ([#4 리뷰](https://github.com/joonho0410/m_2_2/pull/4#pullrequestreview-6275425319), [#5 리뷰](https://github.com/joonho0410/m_2_2/pull/5#pullrequestreview-6275425561)) | ✅ 1/1 ([반영 답글](https://github.com/joonho0410/m_2_2/pull/11#discussion_r4869563588)) | ✅ `unique_in_order` (#11) | ✅ soft reset (#12) | ✅ #12 |
 | (팀원 C) | ⬜ 0/2 | ⬜ 0/2 | ⬜ 0/1 | ⬜ | ⬜ | ⬜ |
 
 ## 팀 전체 완료 현황
@@ -123,11 +123,11 @@
 | 요구사항 | 상태 |
 | --- | --- |
 | 브랜치 보호 (`main`) | 완료 |
-| CONTRIBUTING 전체 섹션 | 3/6 (병합 대기) |
+| CONTRIBUTING 전체 섹션 | 1/6 병합 (PR 규칙 #12), 3개 섹션 리뷰 중 (#4) |
 | 충돌 해결 기록 2회 이상 (비자명 1회 이상) | 0/2 |
-| 트러블슈팅 4종 | 2/4 (amend, stash: 병합 대기) |
+| 트러블슈팅 4종 | 1/4 병합 (reset #12), amend·stash 리뷰 중 (#6) |
 | 팀원별 PR 2개 · 리뷰 2개 · 리뷰 반영 1회 | 진행 중 ([팀원별 진행 현황](#팀원별-진행-현황) 참고) |
-| 결과물(유틸 함수) 팀원별 1건 이상 | 1명 (병합 대기) |
+| 결과물(유틸 함수) 팀원별 1건 이상 | 1명 병합 (@juhyulee #11), 1명 리뷰 중 (#5) |
 | `docs/git-history.md` | 미작성 |
 | `SUBMISSION.md` 완성 | 진행 중 |
 
