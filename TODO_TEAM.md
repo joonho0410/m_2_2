@@ -11,7 +11,7 @@
 - [x] @juhyulee: 개인 요건 전부 완료 (PR #11 #12 #16 병합)
 - [x] 충돌 해결 기록 3건 (팀 기준 2회 충족)
 - [ ] 팀원 C: 개인 요건 전부 (아래 STEP 1~4)
-- [ ] 팀 공동: CONTRIBUTING 코드 리뷰 규칙 · 충돌 대응 흐름, 트러블슈팅 revert, 팀명, 마무리(git-history · 스크린샷)
+- [ ] 팀 공동: CONTRIBUTING 코드 리뷰 규칙 · 충돌 대응 흐름, 트러블슈팅 revert, 마무리(git-history · 스크린샷)
 
 ---
 
@@ -59,15 +59,14 @@
 | --- | --- | --- |
 | CONTRIBUTING: 브랜치 전략 · 이름 규칙 · 커밋 규칙 | 전준호 | PR #4 |
 | CONTRIBUTING: **PR 규칙** | @juhyulee | 본문 필수 항목, 병합 조건 |
-| CONTRIBUTING: **코드 리뷰 규칙** | | 리뷰 최소 품질 기준 포함 |
-| CONTRIBUTING: **충돌 대응 흐름** | | 누가 / 어떻게 / 어디에 기록 |
+| CONTRIBUTING: **코드 리뷰 규칙** | @juhyulee | 리뷰 최소 품질 기준 포함 |
+| CONTRIBUTING: **충돌 대응 흐름** | 전준호 | 누가 / 어떻게 / 어디에 기록 |
 | 트러블슈팅: amend · stash | 전준호 | PR #6 |
 | 트러블슈팅: **reset --soft** | @juhyulee | [절차](docs/mission-guide.md#reset---soft-로컬-커밋-취소--변경-유지) |
-| 트러블슈팅: **revert** | | [절차](docs/mission-guide.md#revert-원격에-push된-커밋-취소), revert도 PR로 |
+| 트러블슈팅: **revert** | 전준호 | #22 → revert PR, [절차](docs/mission-guide.md#revert-원격에-push된-커밋-취소), revert도 PR로 |
 | 충돌 실습 **Lab 1** (같은 줄 수정) | 선택 (요건은 [충돌 기록 #1~#3](docs/conflict-resolution.md)으로 충족) | [절차](docs/mission-guide.md#lab-1--같은-hunk-충돌-비자명) |
 | 충돌 실습 **Lab 2** (삭제 vs 수정) | 선택 | [절차](docs/mission-guide.md#lab-2--삭제이동-vs-내용-수정-비자명) |
 | 마무리: `docs/git-history.md`, `SUBMISSION.md` 정리 | | 모든 PR 병합 후 |
-| 팀명 정하기 → `SUBMISSION.md`, `README.md`, `team/README.md` | | |
 
 ## STEP 4. 각자 꼭 채워야 하는 것 (전원)
 
@@ -128,12 +127,12 @@
 | 요구사항 | 상태 |
 | --- | --- |
 | 브랜치 보호 (`main`) | 완료 ([텍스트 증빙](docs/evidence/branch-protection.md), 스크린샷 대기) |
-| CONTRIBUTING 전체 섹션 | 4/6 병합 (브랜치 전략 · 네이밍 · 커밋 #4, PR 규칙 #12) · 남음: 코드 리뷰 규칙, 충돌 대응 흐름 |
+| CONTRIBUTING 전체 섹션 | ✅ 6/6 (브랜치 전략 · 네이밍 · 커밋 #4, PR 규칙 #12, 충돌 대응 흐름 #20, 코드 리뷰 규칙 #25) |
 | 충돌 해결 기록 2회 이상 (비자명 1회 이상) | ✅ 3/2 ([기록 #1~#3](docs/conflict-resolution.md), 모두 같은 hunk/위치 충돌) |
-| 트러블슈팅 4종 | 3/4 병합 (amend · stash #6, reset #12) · 남음: revert |
+| 트러블슈팅 4종 | ✅ 4/4 (amend · stash #6, reset #12, revert #22 되돌리기) |
 | 팀원별 PR 2개 · 리뷰 2개 · 리뷰 반영 1회 | 2/3명 완료 (팀원 C 남음, [팀원별 진행 현황](#팀원별-진행-현황) 참고) |
 | 결과물(유틸 함수) 팀원별 1건 이상 | 2/3명 병합 (`string_utils` #5, `list_utils` #11) |
 | `docs/git-history.md` | 중간 스냅샷 기록 (#18) · 모든 PR 병합 후 최종 갱신 |
-| `SUBMISSION.md` 완성 | 2/3명 정리 · 남음: 팀원 C, 팀명, 스크린샷 |
+| `SUBMISSION.md` 완성 | 2/3명 정리 · 남음: 팀원 C, 스크린샷 |
 
 > 작업을 끝낼 때마다 해당 PR에서 이 표도 같이 갱신해 주세요.

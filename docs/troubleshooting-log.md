@@ -6,7 +6,7 @@
 | --- | --- | --- | --- |
 | amend | `git commit --amend` | 전준호 | 완료 |
 | reset | `git reset --soft HEAD~1` | @juhyulee | 완료 |
-| revert | `git revert <commit>` | TBD | 대기 |
+| revert | `git revert -m 1 <merge commit>` | 전준호 | 완료 |
 | stash | `git stash` / `git stash pop` | 전준호 | 완료 |
 
 <!--
@@ -95,6 +95,53 @@ $ git log --oneline -1
 3. `git diff --exit-code fd9b259 a3dd4e0`이 출력 없이 0으로 종료됐다. 두 커밋으로 나눈 뒤에도 최종 파일 내용은 처음과 같았다. `PYTHONPATH`를 `src`로 설정하고 `python -m unittest discover -s tests -v`를 실행해 테스트 5개 통과를 확인했다.
 
 이 절차는 아직 공유하지 않은 개인 브랜치에서 수행한다. 이미 push한 커밋의 변경을 취소해야 한다면 팀원이 참조하는 히스토리를 유지하도록 `git revert`로 취소 커밋을 추가한다.
+
+## 시나리오: revert — main에 병합된 PR을 히스토리 변경 없이 되돌리기
+
+### 참여자
+
+- 전준호 (@joonho0410) — 실행 · 기록
+- @juhyulee — 실습 대상 PR과 revert PR 검토 · 승인
+
+### 상황
+
+- revert 실습을 위해 `greet()` 인사 문구를 `Hello, {name}!` → `안녕하세요, {name}!`로 바꾸는 PR [#22](https://github.com/joonho0410/m_2_2/pull/22)를 만들었다. 실습 대상이라는 점을 이슈와 PR 본문에 밝히고 승인받은 뒤 `main`에 병합했다(병합 커밋 `20ec6c5`).
+- 이 변경은 되돌려야 하는 변경이다. `greet()`의 반환문은 충돌 실습 Lab 1의 기준 줄이라, 문구가 바뀌면 [mission-guide](mission-guide.md)의 Lab 1 절차와 예시가 실제 코드와 맞지 않는다.
+- 병합 직후 #18, #20이 이어서 병합돼 `20ec6c5` 위에 다른 사람이 받은 커밋이 쌓여 있었다. `main`은 보호 브랜치라 force push도 막혀 있다.
+
+### 시도한 명령/절차
+
+```bash
+$ git switch main && git pull origin main
+$ git switch -c feature/joonho0410-revert-greet-korean
+$ git log --oneline --graph -6
+*   c9e6ff1 Merge pull request #20 ...
+* |   d062e54 Merge pull request #18 ...
+* |   20ec6c5 Merge pull request #22 from joonho0410/feature/joonho0410-greet-korean
+$ git show --format='%h %s%nparents: %p' --stat 20ec6c5
+20ec6c5 Merge pull request #22 from joonho0410/feature/joonho0410-greet-korean
+parents: 83f0e5c cdb3fe9
+ src/playground/greeting.py | 4 ++--
+
+$ git revert -m 1 --no-edit 20ec6c5      # 병합 커밋은 기준 부모(-m 1 = main 쪽)를 지정해야 한다
+$ git diff 83f0e5c -- src/playground/greeting.py   # 출력 없음 = #22 이전과 동일
+$ PYTHONPATH=src python3 -m unittest discover -s tests -v   # 14개 통과
+$ PYTHONPATH=src python3 -m doctest src/playground/greeting.py
+$ git push -u origin feature/joonho0410-revert-greet-korean
+$ gh pr create --base main      # main은 보호되어 있으므로 revert도 PR로
+```
+
+### 결과
+
+- `20ec6c5`의 변경을 반대로 적용한 **새 커밋**(`6c9f354`)이 생겼다. `greet()`와 doctest가 #22 이전(`83f0e5c`)과 글자 하나 다르지 않게 돌아왔다.
+- #22의 커밋과 병합 기록은 히스토리에 그대로 남는다. 무엇을 왜 되돌렸는지 그래프와 PR에서 추적할 수 있다.
+- 주의: 병합 커밋을 revert하면 Git은 그 브랜치의 커밋들이 "이미 병합됐다"고 기억한다. 같은 브랜치를 다시 병합해도 변경이 돌아오지 않는다. 나중에 다시 적용하려면 이 revert 커밋을 revert하거나 새 커밋으로 다시 만들어야 한다.
+
+### 왜 이 방법을 선택했는가 (Why)
+
+- 되돌릴 커밋이 이미 `main`에 push됐고, 그 위에 #18 · #20이 쌓여 팀원이 받아 간 상태였다. `reset`이나 `rebase`로 지우면 force push가 필요하고(보호 규칙상 불가), 다른 사람의 히스토리와 어긋난다.
+- revert는 히스토리를 지우지 않고 되돌리는 커밋을 **추가**하므로 공유 브랜치에서도 안전하고, 보호 규칙대로 PR · 리뷰를 거쳐 병합할 수 있다.
+- `-m 1`을 쓴 이유: 병합 커밋은 부모가 둘이라 어느 쪽을 기준으로 되돌릴지 정해야 한다. 1번 부모(`83f0e5c`, 병합 전 `main`)를 기준으로 해야 PR #22가 가져온 변경 전체가 취소된다.
 
 ## 시나리오: stash — 작업 중 다른 브랜치로 급히 전환
 
