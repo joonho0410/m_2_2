@@ -5,7 +5,7 @@
 | 시나리오 | 명령 | 담당 | 상태 |
 | --- | --- | --- | --- |
 | amend | `git commit --amend` | TBD | 대기 |
-| reset | `git reset --soft HEAD~1` | @juhyulee | 로컬 실습 완료 |
+| reset | `git reset --soft HEAD~1` | @juhyulee | 완료 |
 | revert | `git revert <commit>` | TBD | 대기 |
 | stash | `git stash` / `git stash pop` | TBD | 대기 |
 
