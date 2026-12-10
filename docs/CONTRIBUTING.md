@@ -105,7 +105,41 @@ feature/<github-id>-<topic>
 
 ## 충돌 대응 흐름
 
-<!-- 작성 담당: TBD
-- 충돌 발생 → 공유 → 해결 → 기록 (docs/conflict-resolution.md)
-- 누가 해결하는가 / 어떤 명령으로 / 어디에 기록하는가
--->
+<!-- 작성: 전준호 (@joonho0410) -->
+
+충돌은 **PR 브랜치에서, 그 PR의 작성자가, merge로** 해결한다. `main`에서 직접 고치거나 rebase · force push로 히스토리를 바꾸지 않는다.
+
+| 단계 | 누가 | 무엇을 |
+| --- | --- | --- |
+| 1. 발생 | PR 작성자 | 다른 PR이 병합된 뒤 내 PR에 "This branch has conflicts"가 뜨거나, `main`을 반영하다 `CONFLICT`가 나면 시작한다 |
+| 2. 공유 | PR 작성자 | 상대 PR 작성자에게 충돌 파일을 알린다. 상대 쪽 내용을 바꿔야 하면 해결 전에 먼저 합의한다 |
+| 3. 해결 | PR 작성자 | 아래 명령으로 PR 브랜치에서 해결한다. **해결 전에 충돌 마커 원문을 복사해 둔다** |
+| 4. 검증 | PR 작성자 | 테스트를 실행하고, 남긴 쪽 내용이 원문과 같은지 확인한다 |
+| 5. 기록 | PR 작성자 | [`docs/conflict-resolution.md`](conflict-resolution.md)에 템플릿대로 기록한다 |
+| 6. 재확인 | 리뷰어 | 해결 커밋을 확인한다. 상대 PR 작성자가 리뷰어가 아니면 상대도 자기 내용이 보존됐는지 확인한다 |
+
+```bash
+git switch feature/<github-id>-<topic>
+git fetch origin
+git merge origin/main            # CONFLICT 발생 → 마커 원문 복사
+git status                       # 충돌 파일 확인 (UU)
+# 충돌 구간 정리 → 마커(<<<<<<< ======= >>>>>>>)가 남지 않았는지 확인
+PYTHONPATH=src python3 -m unittest discover -s tests -v
+git add <file>
+git commit                       # 기본 머지 메시지 사용
+git push                         # 일반 push (force push 금지)
+```
+
+**해결 기준** — 어느 쪽을 고를지는 "상대의 작업이 사라지지 않는가"로 판단한다.
+
+- **양쪽 모두 필요하면 keep both + 의미 단위로 합친다.** 단순히 위아래로 붙이면 안 되는 경우가 있다. 예: `__all__`을 두 번 대입하면 앞의 값이 사라진다 ([기록 #1](conflict-resolution.md)).
+- **행마다 주인이 다른 표는 블록째 고르지 않고 행 단위로 고른다.** 한쪽 블록을 통째로 고르면 상대가 바꾼 행이 예전 값으로 되돌아간다 ([기록 #2](conflict-resolution.md)).
+- **구간이 잘게 쪼개졌으면 구간별로 고르지 말고 기준 버전을 정해 파일을 다시 조립한다.** 구조가 비슷한 섹션끼리는 Git이 줄을 엇갈려 맞춘다 ([기록 #3](conflict-resolution.md)).
+- 상대 PR의 내용을 고쳐야 할 것 같으면 해결 커밋에 섞지 말고 상대에게 알려 상대 PR이나 후속 PR에서 고친다.
+
+**기록 · 공유 규칙**
+
+- 기록은 해결한 PR 안에 커밋으로 함께 올린다. 해결 커밋 SHA와 PR 링크를 기록의 "결과"에 적는다.
+- 해결을 push한 뒤 PR에 코멘트를 남긴다: 충돌 파일, 고른 전략, 해결 커밋, 검증 결과. 이미 받은 승인이 해결 커밋 뒤에도 유지되므로(`dismiss_stale_reviews: false`), 리뷰어가 이 코멘트를 보고 다시 확인할 수 있게 한다.
+- 기록 파일도 모두가 끝에 덧붙이는 파일이라 충돌이 날 수 있다. 다른 사람이 기록을 추가한 PR이 열려 있으면, 그 PR이 병합된 뒤 `main`을 반영하고 기록한다.
+- 충돌을 줄이려면 다른 PR이 병합될 때마다 바로 `git merge origin/main`으로 따라간다. 리뷰가 길어질수록 `main`과의 거리가 벌어진다.
