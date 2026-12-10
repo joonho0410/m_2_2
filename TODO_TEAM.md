@@ -119,7 +119,7 @@
 
 | 팀원 | Issue 연동 PR 병합 (2) | 리뷰 작성 (2) | 리뷰 반영 (1) | 유틸 함수 (1) | 트러블슈팅 참여 (1) | SUBMISSION 정리 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 전준호 (@joonho0410) | ✅ 4/2 ([#4](https://github.com/joonho0410/m_2_2/pull/4), [#5](https://github.com/joonho0410/m_2_2/pull/5), [#6](https://github.com/joonho0410/m_2_2/pull/6), [#14](https://github.com/joonho0410/m_2_2/pull/14)) | ✅ 3/2 ([#11 리뷰](https://github.com/joonho0410/m_2_2/pull/11#pullrequestreview-6275577917), [#12 리뷰](https://github.com/joonho0410/m_2_2/pull/12#pullrequestreview-6275578449), [#16 승인](https://github.com/joonho0410/m_2_2/pull/16#pullrequestreview-6276586142)) | ✅ 2/1 ([#5 반영](https://github.com/joonho0410/m_2_2/pull/5#discussion_r4868897589), [#4 반영](https://github.com/joonho0410/m_2_2/pull/4#discussion_r4868900846)) | ✅ `string_utils` (#5) | ✅ amend · stash (#6) | ✅ #17 |
+| 전준호 (@joonho0410) | ✅ 4/2 ([#4](https://github.com/joonho0410/m_2_2/pull/4), [#5](https://github.com/joonho0410/m_2_2/pull/5), [#6](https://github.com/joonho0410/m_2_2/pull/6), [#14](https://github.com/joonho0410/m_2_2/pull/14)) | ✅ 3/2 ([#11 리뷰](https://github.com/joonho0410/m_2_2/pull/11#pullrequestreview-6275577917), [#12 리뷰](https://github.com/joonho0410/m_2_2/pull/12#pullrequestreview-6275578449), [#16 승인](https://github.com/joonho0410/m_2_2/pull/16#pullrequestreview-6276586142)) | ✅ 2/1 ([#5 반영](https://github.com/joonho0410/m_2_2/pull/5#discussion_r4868897589), [#4 반영](https://github.com/joonho0410/m_2_2/pull/4#discussion_r4868900846)) | ✅ `string_utils` (#5) | ✅ amend · stash (#6) | ✅ #18 |
 | @juhyulee | ✅ 2/2 ([#11](https://github.com/joonho0410/m_2_2/pull/11), [#12](https://github.com/joonho0410/m_2_2/pull/12)) | ✅ 2/2 ([#4 리뷰](https://github.com/joonho0410/m_2_2/pull/4#pullrequestreview-6275425319), [#5 리뷰](https://github.com/joonho0410/m_2_2/pull/5#pullrequestreview-6275425561)) | ✅ 1/1 ([반영 답글](https://github.com/joonho0410/m_2_2/pull/11#discussion_r4869563588)) | ✅ `unique_in_order` (#11) | ✅ soft reset (#12) | ✅ #12 |
 | (팀원 C) | ⬜ 0/2 | ⬜ 0/2 | ⬜ 0/1 | ⬜ | ⬜ | ⬜ |
 
@@ -133,7 +133,7 @@
 | 트러블슈팅 4종 | 3/4 병합 (amend · stash #6, reset #12) · 남음: revert |
 | 팀원별 PR 2개 · 리뷰 2개 · 리뷰 반영 1회 | 2/3명 완료 (팀원 C 남음, [팀원별 진행 현황](#팀원별-진행-현황) 참고) |
 | 결과물(유틸 함수) 팀원별 1건 이상 | 2/3명 병합 (`string_utils` #5, `list_utils` #11) |
-| `docs/git-history.md` | 중간 스냅샷 기록 (#17) · 모든 PR 병합 후 최종 갱신 |
+| `docs/git-history.md` | 중간 스냅샷 기록 (#18) · 모든 PR 병합 후 최종 갱신 |
 | `SUBMISSION.md` 완성 | 2/3명 정리 · 남음: 팀원 C, 팀명, 스크린샷 |
 
 > 작업을 끝낼 때마다 해당 PR에서 이 표도 같이 갱신해 주세요.
