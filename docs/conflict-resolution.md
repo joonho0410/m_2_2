@@ -166,3 +166,66 @@ git push
 ### 배운 점 (Learnings)
 - 이 충돌에서 가장 위험한 실수는 "내 쪽(HEAD) 선택"이다. 텍스트로는 충돌이 깔끔하게 사라지지만, 상대가 `완료`로 바꾼 reset 행이 조용히 `대기`로 되돌아간다. 표처럼 행마다 주인이 다른 블록은 통째로 고르지 말고 행 단위로 비교해야 한다.
 - 상태 표처럼 여러 사람이 같은 영역을 갱신하는 파일은 자기 행만 고치는 습관이 중요하다. 다른 사람 행의 예전 값을 들고 있는 것만으로 충돌 범위가 커진다.
+
+## 충돌 기록 #3 — 충돌 기록끼리의 충돌: 구조가 같은 두 섹션을 Git이 줄 단위로 엇갈려 맞춤
+
+### 참여자
+- 작성자(해결자): 전준호 (@joonho0410)
+- 상대: 없음. 내 PR 두 개(#5, #6) 사이의 충돌
+
+### 상황 (What happened)
+- 충돌 기록 #1은 PR [#5](https://github.com/joonho0410/m_2_2/pull/5) 브랜치에, 기록 #2는 PR [#6](https://github.com/joonho0410/m_2_2/pull/6) 브랜치에 작성했다. 두 기록 모두 이 파일의 같은 위치(템플릿 주석 바로 아래, 파일 끝)에 추가됐다.
+- #5가 먼저 병합된 뒤 #6 브랜치에서 `git merge origin/main`을 실행하자 `docs/conflict-resolution.md`에서 충돌이 났다.
+- 충돌 유형: content (같은 위치 추가). 다만 충돌 구간이 **4개로 쪼개졌다.** 두 기록이 같은 템플릿(참여자 · 상황 · 충돌 내용 · 해결 과정 · 결과 · 배운 점)을 따르다 보니, Git이 `### 참여자`, `- 상대: @juhyulee`, 코드 블록 구분선 같은 **우연히 같은 줄**을 공통 부분으로 보고 그 사이사이만 충돌로 표시했다. 기록 본문에 들어 있는 충돌 마커 예시(`<<<<<<<`, `=======`, `>>>>>>>`)까지 섞여서, 파일에 `<<<<<<<` 줄이 9개 보였지만 그중 진짜 충돌은 4개뿐이었다. 어디까지가 진짜 충돌 마커인지 눈으로 구분하기 어려웠다.
+
+### 충돌 내용 (Conflict markers)
+앞의 두 구간만 줄여서 옮긴다. 기록 #2와 #1의 제목이 마주 놓였고, 바로 아래 `### 참여자` 블록은 두 기록에서 글자가 같아 공통 부분으로 합쳐졌다.
+
+```txt
+<<<<<<< HEAD
+## 충돌 기록 #2 — 트러블슈팅 상태 표의 같은 행을 서로 다른 값으로 수정
+=======
+## 충돌 기록 #1 — 유틸 모듈 등록(`__init__.py`)과 README 함수 표 동시 수정
+>>>>>>> origin/main
+
+### 참여자
+- 작성자(해결자): 전준호 (@joonho0410)
+- 상대: @juhyulee
+
+### 상황 (What happened)
+<<<<<<< HEAD
+- `feature/joonho0410-troubleshooting-amend-stash`(PR #6)가 리뷰를 기다리는 동안 ...
+(기록 #2의 상황부터 충돌 마커 예시까지 약 30줄. 예시 안의 <<<<<<< / ======= 줄도 그대로 포함)
+=======
+- `feature/joonho0410-string-utils`(PR #5)가 리뷰를 기다리는 동안 ...
+>>>>>>> origin/main
+(이하 2개 구간 생략)
+```
+
+### 해결 과정 (How)
+- 전략: **구간별로 고르지 않고 파일 단위로 다시 조립**. 구간마다 HEAD/origin 중 하나를 고르면 두 기록이 한 섹션 안에 뒤섞인다. 두 섹션을 통째로 이어 붙이는 것이 올바른 결과였으므로 다음 순서로 만들었다.
+  1. `origin/main` 버전 전체를 가져온다 (머리말, 템플릿, 기록 #1).
+  2. 그 뒤에 HEAD 버전에서 `## 충돌 기록 #2`부터 파일 끝까지를 그대로 붙인다.
+- 검증: 조립한 파일의 앞부분이 `origin/main` 파일과, 뒷부분이 HEAD의 기록 #2와 `diff`가 없음을 확인했다. 남은 `<<<<<<<` 줄은 모두 기록 본문의 예시 코드 블록 안에 있는 것뿐이었다.
+- 실제로 수행한 명령
+```bash
+git switch feature/joonho0410-troubleshooting-amend-stash
+git fetch origin
+git merge origin/main          # CONFLICT: docs/conflict-resolution.md
+{ git show origin/main:docs/conflict-resolution.md; echo; \
+  git show HEAD:docs/conflict-resolution.md | sed -n '/^## 충돌 기록 #2/,$p'; } > docs/conflict-resolution.md
+diff <(git show origin/main:docs/conflict-resolution.md) <(sed -n '1,104p' docs/conflict-resolution.md)
+diff <(git show HEAD:docs/conflict-resolution.md | sed -n '/^## 충돌 기록 #2/,$p') \
+     <(sed -n '/^## 충돌 기록 #2/,$p' docs/conflict-resolution.md)
+git add docs/conflict-resolution.md
+git commit                     # 기본 머지 메시지
+git push
+```
+
+### 결과 (Outcome)
+- 해결 커밋: [`3f91737`](https://github.com/joonho0410/m_2_2/commit/3f91737) → PR [#6](https://github.com/joonho0410/m_2_2/pull/6) 병합 ([`83f0e5c`](https://github.com/joonho0410/m_2_2/commit/83f0e5c2f3cdb38f0d207493eb3ac1db1a018123))
+- 기록 #1과 #2가 원문 그대로 순서대로 남았다. 해결 후 PR에 "승인받은 내용 외 변경 없음"을 코멘트로 남겨 리뷰어가 확인할 수 있게 했다.
+
+### 배운 점 (Learnings)
+- 같은 템플릿으로 쓴 문서 두 개가 같은 위치에 추가되면, Git은 의미 단위(섹션)가 아니라 **줄 단위로** 공통 부분을 찾는다. 충돌 구간이 잘게 쪼개져 있으면 구간별 선택 대신 "어느 버전을 기준으로 무엇을 덧붙일지"를 먼저 정하고 파일을 다시 조립하는 편이 안전하다.
+- 기록용 문서처럼 모두가 파일 끝에 덧붙이는 파일은 충돌을 피할 수 없다. 기록을 별도 파일로 나누거나, 먼저 병합된 쪽을 받은 뒤 다음 기록을 쓰는 순서로 작업하면 예방할 수 있다.
