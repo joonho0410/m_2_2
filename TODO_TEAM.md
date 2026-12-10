@@ -115,7 +115,7 @@
 | 팀원 | Issue 연동 PR 병합 (2) | 리뷰 작성 (2) | 리뷰 반영 (1) | 유틸 함수 (1) | 트러블슈팅 참여 (1) | SUBMISSION 정리 |
 | --- | --- | --- | --- | --- | --- | --- |
 | 전준호 (@joonho0410) | ⏳ 0/2 (PR #4 #5 #6 #8 리뷰 대기) | ⬜ 0/2 | ⬜ 0/1 | ⏳ `string_utils` (#5) | ⏳ amend · stash (#6) | ⏳ |
-| @juhyulee | ⏳ 0/2 ([#11](https://github.com/joonho0410/m_2_2/pull/11), [#12](https://github.com/joonho0410/m_2_2/pull/12) 리뷰 대기) | 2/2 ([#4 리뷰](https://github.com/joonho0410/m_2_2/pull/4#pullrequestreview-6275425319), [#5 리뷰](https://github.com/joonho0410/m_2_2/pull/5#pullrequestreview-6275425561)) | 0/1 | ⏳ `unique_in_order` (#11) | ⏳ soft reset (#12) | ⏳ #12 |
+| @juhyulee | ⏳ 0/2 ([#11](https://github.com/joonho0410/m_2_2/pull/11), [#12](https://github.com/joonho0410/m_2_2/pull/12) 리뷰 대기) | 2/2 ([#4 리뷰](https://github.com/joonho0410/m_2_2/pull/4#pullrequestreview-6275425319), [#5 리뷰](https://github.com/joonho0410/m_2_2/pull/5#pullrequestreview-6275425561)) | ✅ 1/1 ([반영 답글](https://github.com/joonho0410/m_2_2/pull/11#discussion_r4869563588)) | ⏳ `unique_in_order` (#11) | ⏳ soft reset (#12) | ⏳ #12 |
 | (팀원 C) | ⬜ 0/2 | ⬜ 0/2 | ⬜ 0/1 | ⬜ | ⬜ | ⬜ |
 
 ## 팀 전체 완료 현황
